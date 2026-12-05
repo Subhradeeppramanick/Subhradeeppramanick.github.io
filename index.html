@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subhradeep Pramanick | IT &amp; Communication</title>
+<meta name="description" content="Portfolio of Subhradeep Pramanick: IT graduate working across technology, communication and design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Archivo:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0b0e; --bg2:#101014; --card:#131318; --line:#2a1418;
+  --red:#ff2b3a; --red-dim:#8f1f28; --white:#f2f2f0; --muted:#9a9aa2;
+  --gold:#c9a227;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:'JetBrains Mono',monospace;overflow-x:hidden}
+::selection{background:var(--red);color:#fff}
+
+/* progress bar */
+.progress{position:fixed;top:0;left:0;height:3px;width:38%;background:var(--red);z-index:60;border-radius:0 3px 3px 0}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:18px 48px;background:rgba(11,11,14,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{color:var(--red);font-weight:700;font-size:17px;text-decoration:none}
+.logo .cursor{display:inline-block;width:9px;height:18px;background:var(--red);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+nav ul{display:flex;gap:34px;list-style:none}
+nav ul a{color:var(--muted);text-decoration:none;font-size:14px;letter-spacing:.5px;transition:color .2s}
+nav ul a:hover,nav ul a.active{color:var(--red)}
+nav ul a.cta{color:var(--red);border:1px solid var(--red-dim);border-radius:999px;padding:7px 18px}
+nav .kbd{color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:12px;margin-left:22px}
+
+main{max-width:1200px;margin:0 auto;padding:0 48px}
+
+/* hero */
+.hero{min-height:100vh;display:grid;grid-template-columns:1.35fr .9fr;gap:60px;align-items:center;padding-top:110px}
+.prompt{color:var(--red);font-size:15px;margin-bottom:26px}
+h1.name{font-family:'Archivo',sans-serif;font-weight:900;font-size:88px;line-height:.98;letter-spacing:-1px;text-transform:uppercase}
+h1.name .r{color:var(--red)}
+.role-line{margin-top:30px;font-size:20px;color:var(--muted)}
+.role-line b{color:var(--red);font-weight:500}
+.role-line .cursor{display:inline-block;width:11px;height:22px;background:var(--red);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+.tagline{margin-top:24px;color:var(--muted);font-size:15px;line-height:1.7;max-width:520px}
+.btnrow{margin-top:38px;display:flex;gap:18px}
+.btn{font-size:14px;text-decoration:none;border-radius:999px;padding:14px 26px;transition:.2s}
+.btn.fill{background:var(--red);color:#fff;box-shadow:0 8px 30px rgba(255,43,58,.35)}
+.btn.outline{color:var(--red);border:1px solid var(--red-dim)}
+.btn:hover{transform:translateY(-2px)}
+
+/* id card */
+.idcard{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.idcard .top{display:flex;justify-content:space-between;padding:14px 18px;font-size:11px;letter-spacing:2px;color:var(--red);border-bottom:1px solid var(--line)}
+.idcard .photo{height:340px;background:repeating-linear-gradient(45deg,#17171d,#17171d 12px,#141419 12px,#141419 24px);
+  display:flex;align-items:center;justify-content:center;color:#3d3d46;letter-spacing:3px;font-size:13px;border-bottom:1px solid var(--line)}
+.idcard .meta{padding:20px}
+.idcard .meta .n{font-family:'Archivo',sans-serif;font-weight:800;font-size:19px;letter-spacing:.5px}
+.idcard .meta .t{color:var(--red);font-size:12px;letter-spacing:2px;margin-top:6px}
+.barcode{margin-top:16px;height:44px;background:repeating-linear-gradient(90deg,#e8e8e8 0 2px,transparent 2px 5px,#e8e8e8 5px 6px,transparent 6px 11px,#e8e8e8 11px 14px,transparent 14px 17px)}
+.idcard .bot{display:flex;justify-content:space-between;padding:14px 18px;font-size:11px;letter-spacing:1.5px;color:var(--red)}
+
+/* sections */
+section{padding:110px 0 30px;position:relative}
+.ghost{position:absolute;right:-10px;top:60px;font-family:'Archivo',sans-serif;font-weight:900;font-size:200px;
+  color:transparent;-webkit-text-stroke:1px var(--red-dim);opacity:.5;line-height:1;pointer-events:none}
+.sechead{display:flex;align-items:center;gap:16px;margin-bottom:48px}
+.sechead .num{background:var(--red);color:#fff;border-radius:9px;padding:7px 11px;font-weight:700;font-size:14px;box-shadow:0 6px 22px rgba(255,43,58,.4)}
+.sechead .slash{color:var(--red-dim);font-size:20px}
+.sechead .ttl{font-size:19px;letter-spacing:5px}
+.sechead .rule{flex:1;height:1px;background:var(--line)}
+
+.about p{color:var(--muted);font-size:15px;line-height:1.9;max-width:760px;margin-bottom:20px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:44px;max-width:760px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;position:relative}
+.stat::before{content:"";position:absolute;top:0;left:24px;right:24px;height:2px;background:var(--red);border-radius:2px}
+.stat .big{font-family:'Archivo',sans-serif;font-weight:800;font-size:40px;color:var(--red)}
+.stat .lbl{color:var(--muted);font-size:13px;margin-top:8px;font-style:italic}
+.stat .sub{color:#6c6c74;font-size:12px;margin-top:6px}
+
+/* projects */
+.proj{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:26px;overflow:hidden;transition:.2s}
+.proj:hover{border-color:var(--red-dim);transform:translateY(-3px)}
+.proj .filebar{display:flex;justify-content:space-between;padding:13px 20px;font-size:13px;border-bottom:1px solid var(--line)}
+.proj .filebar .f{color:var(--red)}
+.proj .filebar .f::before{content:"●";color:var(--red);margin-right:9px;font-size:9px}
+.proj .filebar .d{color:var(--muted)}
+.proj .body{padding:26px 20px}
+.proj h3{font-family:'Archivo',sans-serif;font-weight:800;font-size:27px;display:inline}
+.proj .pill{font-size:11px;color:var(--red);border:1px solid var(--red-dim);border-radius:999px;padding:4px 12px;margin-left:14px;vertical-align:5px}
+.proj .desc{color:var(--muted);font-size:14px;line-height:1.8;margin-top:14px;max-width:820px}
+.flow{display:flex;gap:10px;align-items:center;margin-top:20px;flex-wrap:wrap}
+.flow .chip{border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:12px;color:var(--white)}
+.flow .arr{color:var(--red-dim)}
+.tags{margin-top:18px;color:var(--muted);font-size:13px}
+
+/* terminal */
+.term{background:#0d0d11;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.term .tbar{display:flex;gap:8px;padding:13px 16px;border-bottom:1px solid var(--line)}
+.term .dot{width:11px;height:11px;border-radius:50%}
+.term .body{padding:24px;font-size:14px;line-height:2}
+.term .p{color:var(--red)}
+.term .out{color:var(--muted)}
+.term .ok{color:#7ee081}
+
+/* stack */
+.code{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:34px;font-size:15px;line-height:2.1;overflow-x:auto}
+.code .k{color:var(--red)}
+.code .s{color:var(--white)}
+.code .p{color:var(--muted)}
+
+/* experience timeline */
+.tl{border-left:1px solid var(--line);margin-left:6px;padding-left:38px}
+.tl .item{position:relative;margin-bottom:46px}
+.tl .item::before{content:"";position:absolute;left:-43px;top:6px;width:9px;height:9px;background:var(--red);border-radius:2px}
+.tl .yr{color:var(--red);font-size:13px;margin-bottom:8px}
+.tl .role{font-family:'Archivo',sans-serif;font-weight:700;font-size:18px}
+.tl .org{color:var(--muted);font-size:13px;margin-top:5px}
+
+/* wins */
+.wins{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.win{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;transition:.2s}
+.win:hover{border-color:var(--red-dim);transform:translateY(-3px)}
+.win .ok{color:var(--red);font-size:13px;margin-right:8px}
+.win .t{font-weight:700;font-size:14px;display:inline}
+.win .d{color:var(--muted);font-size:12.5px;line-height:1.7;margin-top:12px}
+
+/* contact */
+.contact{text-align:center;padding:140px 0 60px}
+.contact h2{font-family:'Archivo',sans-serif;font-weight:900;font-size:56px}
+.contact h2 .cursor{display:inline-block;width:12px;height:48px;background:var(--red);vertical-align:-6px;animation:blink 1s steps(1) infinite}
+.contact p{color:var(--muted);margin-top:20px;font-size:14px}
+.contact .btnrow{justify-content:center;margin-top:36px}
+footer{border-top:1px solid var(--line);margin-top:80px;padding:26px 48px;display:flex;justify-content:space-between;color:#5c5c64;font-size:11.5px;letter-spacing:1px}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;gap:40px}
+  h1.name{font-size:52px}
+  .wins{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr}
+  nav ul{display:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="pg" style="width:0"></div>
+<nav>
+  <a class="logo" href="#top">~/pramanick<span class="cursor"></span></a>
+  <ul>
+    <li><a href="#about">about</a></li>
+    <li><a href="#work">projects</a></li>
+    <li><a href="#term">terminal</a></li>
+    <li><a href="#stack">stack</a></li>
+    <li><a href="#path">experience</a></li>
+    <li><a href="#wins">wins</a></li>
+    <li><a class="cta" href="#contact">contact</a></li>
+    
+  </ul>
+</nav>
+
+<main id="top">
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <div class="prompt">~/pramanick $ cat profile.md</div>
+    <h1 class="name">Subhradeep<br><span class="r">Pramanick</span></h1>
+    <div class="role-line">role = "<b>strategic communicator</b>"<span class="cursor"></span></div>
+    <p class="tagline">IT graduate working across technology, communication and design, from UI/UX concepts and small web projects to strategic communication and public information.</p>
+    <div class="btnrow">
+      <a class="btn fill" href="#work">./view_projects</a>
+      <a class="btn outline" href="#term">./open_terminal</a>
+    </div>
+  </div>
+  <div class="idcard">
+    <div class="top"><span>PERSONNEL RECORD</span><span>EST.2023</span></div>
+    <div class="photo">AWAITING_PHOTO</div>
+    <div class="meta">
+      <div class="n">SUBHRADEEP PRAMANICK</div>
+      <div class="t">IT &amp; COMMUNICATION</div>
+      <div class="barcode"></div>
+    </div>
+    <div class="bot"><span>STATUS: OPEN_TO_WORK</span><span>HALDIA / HOWRAH, WB</span></div>
+  </div>
+</div>
+
+<!-- 01 ABOUT -->
+<section id="about" class="about">
+  <div class="ghost">01</div>
+  <div class="sechead"><span class="num">01</span><span class="slash">/</span><span class="ttl">about</span><span class="rule"></span></div>
+  <p>B.E. in Information Technology from the University Institute of Technology, The University of Burdwan, with an M.A. in Journalism and Mass Communication from IGNOU.</p>
+  <p>I work where engineering meets messaging: building small, honest software projects, designing interfaces and communicating clearly. I sharpened those skills through strategic communication and public information work, and today I serve as personnel in the government sector.</p>
+  <div class="stats">
+    <div class="stat"><div class="big">25</div><div class="lbl">unit tests</div><div class="sub">in the CyberDesk project</div></div>
+    <div class="stat"><div class="big">Finalist</div><div class="lbl">grand finalist</div><div class="sub">Terrier Cyber Quest 2026, Creators Challenge</div></div>
+  </div>
+</section>
+
+<!-- 02 PROJECTS -->
+<section id="work">
+  <div class="ghost">02</div>
+  <div class="sechead"><span class="num">02</span><span class="slash">/</span><span class="ttl">projects</span><span class="rule"></span></div>
+
+  <div class="proj">
+    <div class="filebar"><span class="f">cyberdesk.py</span><span class="d">Nov 2026</span></div>
+    <div class="body">
+      <h3>CyberDesk</h3><span class="pill">python + web</span>
+      <p class="desc">A portfolio demo of a cybercrime-complaint triage dashboard using fictional sample data. Rule-based triage with explanations, offline URL-risk scoring and sample IFSC lookup. Offline by default, not an official police or Army system.</p>
+      <div class="flow"><span class="chip">complaint</span><span class="arr">→</span><span class="chip">rules engine</span><span class="arr">→</span><span class="chip">triage + reasons</span></div>
+      <div class="tags">#Python #JavaScript #25 unit tests</div>
+    </div>
+  </div>
+
+  <div class="proj">
+    <div class="filebar"><span class="f">nation_building.html</span><span class="d">Nov 2026</span></div>
+    <div class="body">
+      <h3>Nation Building</h3><span class="pill">website</span>
+      <p class="desc">A personal project website on the Indian Army's role in nation building, written from public official sources only. Live on GitHub Pages.</p>
+      <div class="flow"><span class="chip">public sources</span><span class="arr">→</span><span class="chip">content</span><span class="arr">→</span><span class="chip">static site</span></div>
+      <div class="tags">#HTML #CSS #GitHub Pages</div>
+    </div>
+  </div>
+
+  <div class="proj">
+    <div class="filebar"><span class="f">car_rental.fig</span><span class="d">2026</span></div>
+    <div class="body">
+      <h3>Car Rental UI/UX</h3><span class="pill">design</span>
+      <p class="desc">A UI/UX design project for a Kolkata-based car-rental application.</p>
+            <div class="tags">#Figma #UI/UX</div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 TERMINAL -->
+<section id="term">
+  <div class="ghost">03</div>
+  <div class="sechead"><span class="num">03</span><span class="slash">/</span><span class="ttl">guest_terminal</span><span class="rule"></span></div>
+  <div class="term">
+    <div class="tbar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span></div>
+    <div class="body">
+      <div><span class="p">guest@pramanick:~$</span> help</div>
+      <div class="out">whoami &nbsp;·&nbsp; projects &nbsp;·&nbsp; stack &nbsp;·&nbsp; wins &nbsp;·&nbsp; contact &nbsp;·&nbsp; clear</div>
+      <div><span class="p">guest@pramanick:~$</span> whoami</div>
+      <div class="out">Subhradeep Pramanick, IT graduate, exploring technology, communication and design.</div>
+      <div><span class="p">guest@pramanick:~$</span> wins</div>
+      <div class="ok">[ok] Citation of Performance &amp; Conduct, HQ Eastern Command</div>
+      <div class="ok">[ok] Certificate of Appreciation, DG Territorial Army</div>
+      <div><span class="p">guest@pramanick:~$</span> <span class="cursor" style="display:inline-block;width:9px;height:16px;background:var(--red);vertical-align:-2px"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 STACK -->
+<section id="stack">
+  <div class="ghost">04</div>
+  <div class="sechead"><span class="num">04</span><span class="slash">/</span><span class="ttl">stack</span><span class="rule"></span></div>
+  <div class="code"><span class="p">{</span><br>
+&nbsp;&nbsp;<span class="k">"languages"</span><span class="p">:</span> [ <span class="s">"Python", "JavaScript", "HTML", "CSS"</span> <span class="p">],</span><br>
+&nbsp;&nbsp;<span class="k">"design"</span><span class="p">:</span> [ <span class="s">"Figma", "Canva"</span> <span class="p">],</span><br>
+&nbsp;&nbsp;<span class="k">"core"</span><span class="p">:</span> [ <span class="s">"Documentation", "Testing", "Strategic Communication"</span> <span class="p">],</span><br>
+&nbsp;&nbsp;<span class="k">"media"</span><span class="p">:</span> [ <span class="s">"Video Editing", "Content Writing"</span> <span class="p">],</span><br>
+&nbsp;&nbsp;<span class="k">"tools"</span><span class="p">:</span> [ <span class="s">"Git", "GitHub"</span> <span class="p">]</span><br>
+<span class="p">}</span></div>
+</section>
+
+<!-- 05 EXPERIENCE -->
+<section id="path">
+  <div class="ghost">05</div>
+  <div class="sechead"><span class="num">05</span><span class="slash">/</span><span class="ttl">experience</span><span class="rule"></span></div>
+  <div class="tl">
+    <div class="item"><div class="yr">Nov 2026 - Present</div><div class="role">Strategic Communications &amp; Public Information, GS IW</div><div class="org">Indian Army, HQ Eastern Command</div></div>
+    <div class="item"><div class="yr">Aug 2026 (1 mo)</div><div class="role">Artificial Intelligence Consultant (BDA Trainee), full-time</div><div class="org">House of Edtech</div></div>
+    <div class="item"><div class="yr">Aug 2026 - Oct 2026</div><div class="role">Strategic Communication &amp; Public Information Intern (Batch-III)</div><div class="org">Indian Army, HQ Eastern Command</div></div>
+    <div class="item"><div class="yr">Jun 2026 - Jul 2026</div><div class="role">Senior Financial Service Manager, full-time</div><div class="org">Bajaj Life</div></div>
+    <div class="item"><div class="yr">Apr 2026 - Jun 2026</div><div class="role">Strategic Communication Intern (Batch-II)</div><div class="org">Indian Army, HQ Eastern Command</div></div>
+    <div class="item"><div class="yr">Mar 2026 - May 2026</div><div class="role">Trainee Staff Software Engineer (SSE-0), full-time</div><div class="org">Simpsoft Solutions</div></div>
+    <div class="item"><div class="yr">Feb 2026 (1 mo)</div><div class="role">Social Media Management Intern, Community &amp; Growth, remote</div><div class="org">SSB BRO</div></div>
+    <div class="item"><div class="yr">Sep 2025 - Mar 2026</div><div class="role">Information Warfare Specialist, Narrative Ops (Extended Support)</div><div class="org">Indian Army, HQ Eastern Command</div></div>
+    <div class="item"><div class="yr">Jun 2025 - Aug 2025</div><div class="role">Strategic Communication &amp; Public Information Intern (Batch-I), IAIP 2025 Pioneer Batch</div><div class="org">Indian Army, HQ Eastern Command</div></div>
+    <div class="item"><div class="yr">Earlier</div><div class="role">Business Process Management (BPM)</div><div class="org">India Post</div></div>
+    <div class="item"><div class="yr">Earlier</div><div class="role">Cultural Coordinator</div><div class="org">National Service Scheme (NSS)</div></div>
+  </div>
+</section>
+
+<!-- 06 WINS -->
+<section id="wins">
+  <div class="ghost">06</div>
+  <div class="sechead"><span class="num">06</span><span class="slash">/</span><span class="ttl">achievements</span><span class="rule"></span></div>
+  <div class="wins">
+    <div class="win"><span class="ok">[ok]</span><span class="t">Citation of Performance &amp; Conduct</span><div class="d">Awarded by GS IW, MG GS, HQ Eastern Command, Indian Army.</div></div>
+    <div class="win"><span class="ok">[ok]</span><span class="t">Certificate of Appreciation</span><div class="d">From the Director General, Territorial Army, IHQ of MoD (Army), for exemplary performance.</div></div>
+    <div class="win"><span class="ok">[ok]</span><span class="t">Grand Finalist, Terrier Cyber Quest 2026</span><div class="d">Creators Challenge, Indian Army.</div></div>
+    <div class="win"><span class="ok">[ok]</span><span class="t">Public Felicitation, 2019</span><div class="d">By the then MLA, now Chief Minister of West Bengal, for scribe assistance to visually impaired students.</div></div>
+    
+    <div class="win"><span class="ok">[ok]</span><span class="t">Public Policy, Team Lead</span><div class="d">Team lead role in public policy work.</div></div>
+  </div>
+</section>
+
+<!-- 07 CONTACT -->
+<section id="contact" class="contact">
+  <div class="ghost">07</div>
+  <h2>Let's build something<span class="cursor"></span></h2>
+  <p>~/pramanick $ ./say_hello, pick a channel, I reply fast.</p>
+  <div class="btnrow">
+    <a class="btn fill" href="https://github.com/Subhradeeppramanick">./github</a>
+    <a class="btn outline" href="https://www.linkedin.com/in/subhradeeppramanick11/">./linkedin</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>© 2026 SUBHRADEEP PRAMANICK</span>
+  <span>PERSONAL PORTFOLIO · NO INSTITUTIONAL ENDORSEMENT IMPLIED</span>
+  <span>JAI HIND 🇮🇳</span>
+</footer>
+<script>
+const pg=document.getElementById("pg");
+addEventListener("scroll",()=>{const h=document.documentElement;pg.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%"});
+const links=[...document.querySelectorAll("nav ul a")];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+e.target.id))}}),{rootMargin:"-40% 0px -55% 0px"});
+document.querySelectorAll("section[id]").forEach(x=>io.observe(x));
+</script>
+</body>
+</html>
